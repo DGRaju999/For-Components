@@ -5,6 +5,7 @@ A comprehensive **React component library** built with [Next.js](https://nextjs.
 ## 📋 Project Overview
 
 This repository is designed for building scalable, maintainable React components using:
+
 - **Building Blocks**: Pre-built, typed UI primitives (Heading, CTA, Badge, etc.)
 - **Type System**: Fully typed component models from Contentful
 - **Design Tokens**: Tailwind CSS class mappings for consistent styling
@@ -31,7 +32,6 @@ The external team should use the existing building blocks to compose larger, fea
 │   │   ├── MediaImage.tsx
 │   │   ├── MediaVideo.tsx
 │   │   ├── Description.tsx
-│   │   └── ParseHTML.tsx
 │   └── /styles          # Design tokens & styling utilities
 │       ├── tokens.json  # Tailwind class mappings
 │       └── ConvertStyles.ts
@@ -50,16 +50,15 @@ The `/components/contentful/blocks` folder contains pre-built, reusable componen
 
 ### Available Building Blocks
 
-| Block | Purpose | Location |
-|-------|---------|----------|
+| Block              | Purpose                                         | Location                    |
+| ------------------ | ----------------------------------------------- | --------------------------- |
 | **GenericHeading** | Flexible heading component with multiple levels | `blocks/GenericHeading.tsx` |
-| **GenericCta** | Call-to-action button with styling variants | `blocks/GenericCta.tsx` |
-| **GenericBadge** | Badge/tag component for labels | `blocks/GenericBadge.tsx` |
-| **GenericCard** | Card wrapper with flexible content | `blocks/GenericCard.tsx` |
-| **MediaImage** | Optimized image component | `blocks/MediaImage.tsx` |
-| **MediaVideo** | Video embed wrapper | `blocks/MediaVideo.tsx` |
-| **Description** | Text/description block | `blocks/Description.tsx` |
-| **ParseHTML** | HTML parser & renderer | `blocks/ParseHTML.tsx` |
+| **GenericCta**     | Call-to-action button with styling variants     | `blocks/GenericCta.tsx`     |
+| **GenericBadge**   | Badge/tag component for labels                  | `blocks/GenericBadge.tsx`   |
+| **GenericCard**    | Card wrapper with flexible content              | `blocks/GenericCard.tsx`    |
+| **MediaImage**     | Optimized image component                       | `blocks/MediaImage.tsx`     |
+| **MediaVideo**     | Video embed wrapper                             | `blocks/MediaVideo.tsx`     |
+| **Description**    | Text/description block                          | `blocks/Description.tsx`    |
 
 ---
 
@@ -90,6 +89,7 @@ export interface RichTextDocument {
 3. **Use building blocks** with their proper type signatures
 
 Example:
+
 ```typescript
 import { GenericCta, GenericHeading, GenericBadge } from '@/components/contentful/blocks';
 import { ContentfulEntry, RichTextDocument } from '@/components/types/models';
@@ -164,6 +164,7 @@ const buttonClasses = getStyleClasses('button', 'primary', 'lg');
 ```
 
 **Benefits:**
+
 - ✅ Consistent styling across components
 - ✅ Easy theme updates (edit tokens.json once, updates everywhere)
 - ✅ No hardcoded Tailwind classes in components
@@ -203,6 +204,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 ## 📐 Component Development Guidelines
 
 ### Do's ✅
+
 - ✅ Use existing building blocks as foundations
 - ✅ Apply type definitions from `models.ts`
 - ✅ Use design tokens for styling (via `tokens.json`)
@@ -211,6 +213,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 - ✅ Keep component sizes focused (break into smaller pieces if needed)
 
 ### Don'ts ❌
+
 - ❌ Hardcode Tailwind classes; use tokens instead
 - ❌ Skip TypeScript types
 - ❌ Duplicate existing building block functionality
@@ -234,9 +237,9 @@ interface MyComponentProps {
   variant?: 'default' | 'alt';
 }
 
-export const MyComponent: FC<MyComponentProps> = ({ 
-  heading, 
-  variant = 'default' 
+export const MyComponent: FC<MyComponentProps> = ({
+  heading,
+  variant = 'default'
 }) => {
   return (
     <div className={getStyleClasses('layout', variant)}>
@@ -271,13 +274,13 @@ export const MyComponent: FC<MyComponentProps> = ({
 
 ## ✨ Key Features
 
-| Feature | Benefit |
-|---------|---------|
-| **Pre-built Blocks** | Speed up development |
-| **Full TypeScript** | Type safety & IDE support |
+| Feature                | Benefit                           |
+| ---------------------- | --------------------------------- |
+| **Pre-built Blocks**   | Speed up development              |
+| **Full TypeScript**    | Type safety & IDE support         |
 | **Centralized Tokens** | Consistent styling & easy updates |
-| **Next.js** | Performance & SSR capabilities |
-| **Contentful Ready** | CMS integration built-in |
+| **Next.js**            | Performance & SSR capabilities    |
+| **Contentful Ready**   | CMS integration built-in          |
 
 ---
 
