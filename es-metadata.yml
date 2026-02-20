@@ -1,0 +1,8 @@
+schemaVersion: 0.0.1
+isProduction: false
+accountableOwners:
+  service: 8c66f0e9-68cb-4837-980f-becfe7aadd85
+routing:
+  defaultAreaPath:
+    org: CMO-Marketing
+    path: HCL Copilot Marketing
